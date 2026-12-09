@@ -1,8 +1,8 @@
 # Nhóm Day 23 · Cabin Data QC
 
 - Tên nhóm: Nhóm 99
-- Level/lớp: ……
-- URL fork public: https://github.com/NhatNguyen28122003/K5-L23-Day23-Nhom99-CabinDataQC
+- Level/lớp: L2B
+- URL fork public: https://github.com/NhatNguyen28122003/K5-L2B-Day23-Nhom99-CabinDataQC
 
 Mã TV1–TV5 dùng trong `ket-qua/issue_list.csv` (cột `nguoi_xu_ly`) và `PHAN_CONG.md`.
 
