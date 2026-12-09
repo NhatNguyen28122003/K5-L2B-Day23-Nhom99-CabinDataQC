@@ -313,7 +313,13 @@ def todo4_dms_ear(L):
 def todo5_bai3_cau_truc(L):
     """TODO-5 (Bài 3). Trùng Point ID, thiếu skeleton, Occluded+Outside, đảo trái/phải theo ảnh."""
     gom = defaultdict(lambda: defaultdict(list))   # (clip, quy_tac) -> frame -> [mô tả]
-    for (clip, f), ds in L["diem"].items():
+    # Frame có box mặt trong frames.csv nhưng không có dòng điểm nào -> thiếu mọi skeleton
+    # (vòng lặp bên dưới chỉ duyệt frame đã có điểm nên sẽ bỏ lọt ca này).
+    for clip, fr in L["frames"].items():
+        for r in fr:
+            if not L["diem"].get((clip, int(r["frame"]))):
+                gom[(clip, "thieu_skeleton")][int(r["frame"])].append("không có điểm nào dù có box mặt")
+    for (clip, f), ds in list(L["diem"].items()):
         theo_group = defaultdict(list)
         for p in ds:
             theo_group[p["group"]].append(p)

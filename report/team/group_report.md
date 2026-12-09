@@ -1,6 +1,6 @@
 # Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: Nhóm 99 (tổng hợp: TV4, kiểm chéo: TV5)   Ngày: 2026-12-09   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người lập: Nhóm 99 — tổng hợp: Đặng Thu Thúy (TV4), kiểm chéo: Trần Đức Kỳ (TV5), số liệu và soát cuối: Nguyễn Văn Nhất (TV1)   Ngày: 2026-12-09   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
 Report: `ket-qua/report_CAB-B01.csv`, tạo bằng lệnh `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`. Trên lô luyện CAB-L01, script đạt precision 100% và recall 100% (26/26) ở phần bắt buộc. Ở phần điểm cộng, script đạt precision 62,5% và recall 100% (5/5).
 
@@ -61,10 +61,14 @@ Script quét các quy tắc sau:
 - Mặt nạ dây tô thiếu: script chỉ bắt tô thừa lên tay.
 - Pose sai vị trí khuỷu, gối khi L/R ở vai và hông vẫn đúng.
 - Điểm mặt lệch nhẹ (< 10% bề rộng mặt).
+- Đảo trái/phải **một phần**: `dao_trai_phai` so trung bình x của cả skeleton. Nếu chỉ vài điểm trong cùng một mắt bị đảo mà trung bình vẫn đúng thứ tự thì script không báo (góp ý của Nguyễn Quốc Hưng). Hướng sửa: kiểm thứ tự x bên trong từng vòng kín của mắt.
+- Một điểm lạc đơn lẻ không làm `nhay_diem` báo, vì quy tắc dùng trung vị dịch chuyển của cả skeleton để tránh cờ nhầm. Ca này để `diem_ngoai_hop` bắt nếu điểm ra ngoài hộp mặt; nếu điểm lạc vẫn nằm trong hộp thì có thể lọt.
 
 **Chất lượng của các quy tắc**
 - `ghe_tre_khong_tre` báo nhầm nhiều: 4/5 cờ là ghế trống hợp lệ. Nhóm cố ý để mức `thap` vì đây là câu hỏi "ghế trống hay thiếu nhãn trẻ", không tự kết luận được. Ca thật duy nhất là I-407. Hướng sửa: so độ sáng hoặc chi tiết bên trong box ghế để tách ghế trống.
 - `ear_vs_nhan` không tự phân biệt được "nhãn sai" với "điểm sai do lóa kính" (I-104 so với I-105). Hướng cải thiện: nếu chỉ một mắt thấp và người đeo kính thì gợi ý "kiểm điểm Bài 3".
+- Frame có box mặt nhưng mất toàn bộ landmark trước đây bị bỏ qua, vì TODO-5 chỉ duyệt frame đã có điểm (góp ý của Nguyễn Ngọc Đồng). Nhóm đã bổ sung đối chiếu khoá `(clip, frame)` giữa `frames.csv` và `face_points.csv`. Cả CAB-L01 và CAB-B01 đều không có frame nào như vậy, nên report không đổi.
+- Ngưỡng `mat_na_trung` 30% đã được kiểm chéo: cặp dây `diagonal`/`lap` bình thường chồng khoảng 14%, riêng cặp 131/132 ở ảnh 19 chồng 92% (Nguyễn Quốc Hưng). Thúy thử thêm ca chồng đúng 30% (không cờ) và 40% (có cờ).
 - `seat_theo_hong` thường trùng với `trung_ghe` hoặc `ghe_tre_lech` trên cùng một người (I-301, I-406). Đây là cờ trùng, không làm sai kết luận.
 
 ## 4. Quyết định lô: Release / Hold / Rework
